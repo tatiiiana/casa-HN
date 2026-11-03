@@ -1,0 +1,11 @@
+const toast = document.querySelector('.toast');
+const showToast = (message) => { toast.textContent = message; toast.classList.add('visible'); setTimeout(() => toast.classList.remove('visible'), 3000); };
+const openModal = (id) => document.getElementById(id).showModal();
+document.querySelectorAll('[data-open-login]').forEach((button) => button.addEventListener('click', () => openModal('modal-login')));
+document.querySelectorAll('[data-open-publish]').forEach((button) => button.addEventListener('click', () => openModal('modal-publicar')));
+document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => button.closest('dialog').close()));
+document.querySelectorAll('dialog').forEach((dialog) => dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); }));
+document.querySelectorAll('form').forEach((form) => form.addEventListener('submit', (event) => { event.preventDefault(); form.closest('dialog').close(); showToast('¡Listo! Hemos recibido tu solicitud.'); form.reset(); }));
+document.querySelectorAll('.guardar').forEach((button) => button.addEventListener('click', () => { button.classList.toggle('guardada'); button.textContent = button.classList.contains('guardada') ? '♥' : '♡'; showToast(button.classList.contains('guardada') ? 'Propiedad guardada' : 'Propiedad eliminada'); }));
+document.querySelectorAll('.filtro').forEach((button) => button.addEventListener('click', () => { document.querySelectorAll('.filtro').forEach((item) => item.classList.remove('activo')); button.classList.add('activo'); showToast(`Mostrando propiedades: ${button.textContent}`); }));
+document.querySelector('[data-search]').addEventListener('click', () => { const value = document.querySelector('#busqueda').value.trim(); document.querySelector('#propiedades').scrollIntoView({ behavior: 'smooth' }); showToast(value ? `Buscando propiedades en ${value}` : 'Mostrando propiedades destacadas'); });
