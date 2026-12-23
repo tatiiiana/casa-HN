@@ -1,0 +1,26 @@
+/* La tarjeta de contacto debe acompañar al documento, no quedarse pegada al viewport. */
+.tarjeta-contacto {
+  position: relative !important;
+  top: auto !important;
+  align-self: start;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tarjeta-contacto form,
+.tarjeta-contacto label,
+.tarjeta-contacto input,
+.tarjeta-contacto textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .detalle-grid {
+    align-items: stretch;
+  }
+
+  .tarjeta-contacto {
+    width: 100%;
+  }
+}

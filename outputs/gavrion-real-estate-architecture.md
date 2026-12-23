@@ -1,4 +1,4 @@
-# Gavrion Real Estate
+# Casa Gavrion
 
 Arquitectura inicial del producto inmobiliario independiente inspirado en la experiencia de Huho, con identidad y diseño propios. Toda la interfaz, documentación, rutas, módulos y nombres de datos se manejarán en español.
 
@@ -30,7 +30,7 @@ Mi recomendación creativa inicial es **Narea**, pero no debe adoptarse todavía
 
 ## 1. Decisión principal
 
-Gavrion Real Estate será un producto separado del SaaS actual de Gavrion.
+Casa Gavrion será un producto separado del SaaS actual de Gavrion.
 
 - Repositorio independiente.
 - Proyecto de despliegue independiente.
@@ -38,6 +38,14 @@ Gavrion Real Estate será un producto separado del SaaS actual de Gavrion.
 - Usuarios, roles, permisos, navegación y auditoría propios.
 - Sin dependencia directa de CRM, creación de sitios, empresas, plantillas ni tablas del producto actual.
 - Si en el futuro se necesita interoperabilidad, será mediante una API explícita y versionada.
+
+### Dominio y publicación
+
+- La dirección oficial no será `chatgpt.site` ni ningún subdominio de la plataforma de desarrollo.
+- `chatgpt.site` solo podrá utilizarse como vista técnica temporal o preview privado.
+- La producción deberá utilizar un dominio propio, preferentemente `casa.gavrion.app` o un dominio raíz que se defina después.
+- La marca visible, enlaces, correos, SEO y materiales comerciales usarán únicamente el dominio propio.
+- El cambio a dominio propio se hará mediante DNS y certificado HTTPS antes de presentar el producto públicamente.
 
 ## 2. Objetivo del producto
 
@@ -50,6 +58,8 @@ Crear un marketplace inmobiliario que conecte compradores o inquilinos, propieta
 - Portal para propietarios.
 - Portal para asesores.
 - Consola administrativa para verificación, moderación y métricas.
+- Operación territorial para Honduras: departamentos, municipios, colonias, barrios, aldeas, caseríos y zonas.
+- Publicación de inmuebles para compra y alquiler, además de captación de propietarios y asesores afiliados.
 
 ## 3. Alcance de la primera versión (MVP)
 
@@ -58,6 +68,8 @@ Crear un marketplace inmobiliario que conecte compradores o inquilinos, propieta
 - Inicio con propuesta de valor, buscador y propiedades destacadas.
 - Catálogo con filtros por operación, tipo, ubicación, precio, habitaciones y características.
 - Detalle de propiedad con galería, datos, mapa, asesor responsable y formulario de contacto.
+- Visor de fotografías en alta resolución con navegación y pantalla completa.
+- Preguntas sobre la propiedad preparadas para conectarse a un asistente de IA con datos verificados del inmueble.
 - Formulario de solicitud de información y solicitud de visita.
 - Páginas de acceso, registro y recuperación de cuenta.
 
@@ -91,6 +103,8 @@ Crear un marketplace inmobiliario que conecte compradores o inquilinos, propieta
 - Revisión de consultas y visitas.
 - Auditoría de cambios.
 - Panel básico de métricas.
+- Alimentador de inventario: crear, revisar, publicar, pausar y destacar propiedades.
+- Administración territorial de departamentos, municipios, colonias, barrios y zonas.
 
 ## 4. Fuera del MVP
 
@@ -99,7 +113,7 @@ Crear un marketplace inmobiliario que conecte compradores o inquilinos, propieta
 - Multiempresa heredado del SaaS actual.
 - Marketplace de terceros o sindicación externa.
 - Pagos, contratos digitales y firma electrónica.
-- Recomendaciones basadas en IA.
+- Conexión productiva con proveedor de IA para responder preguntas; el módulo visual y su contrato de datos quedan preparados desde el MVP.
 - App móvil nativa.
 
 ## 5. Arquitectura técnica recomendada
@@ -117,29 +131,41 @@ Monolito modular independiente para acelerar el MVP sin crear microservicios pre
 5. **Archivos**: almacenamiento privado de imágenes originales y versiones públicas optimizadas.
 6. **Observabilidad**: errores, auditoría, métricas de negocio y actividad administrativa.
 
-### Stack inicial
+### Stack recomendado
 
-- Frontend y backend web: TypeScript con Next.js/Vinext.
-- UI: Tailwind CSS y componentes propios del producto.
-- Base de datos: PostgreSQL administrado en un proyecto separado.
-- Autenticación: proveedor de identidad ligado exclusivamente a este proyecto.
-- Archivos: storage separado por entorno.
-- Mapas: proveedor desacoplado detrás de una interfaz `MapProvider`.
-- Validación: esquemas compartidos en TypeScript.
-- Tests: unitarios para dominio y pruebas de flujo para las rutas críticas.
+- **Aplicación web:** Next.js con App Router y TypeScript.
+- **Runtime local:** Node.js 20.9 o superior.
+- **Interfaz:** Tailwind CSS, componentes accesibles propios y un sistema visual Casa Gavrion.
+- **Componentes reutilizables:** shadcn/ui, solo como base de componentes, sin convertirlo en la identidad visual.
+- **Validación:** Zod para contratos de formularios, acciones y API.
+- **Formularios:** React Hook Form para flujos de registro, publicación y consultas.
+- **Base de datos:** Supabase, usando PostgreSQL en un proyecto completamente separado del CRM.
+- **Autenticación:** Supabase Auth del mismo proyecto independiente, con roles propios de Casa Gavrion.
+- **Autorización:** Row Level Security en PostgreSQL más comprobaciones de servidor.
+- **Imágenes:** Supabase Storage del proyecto de Casa Gavrion, separado por entorno, con políticas RLS y rutas por propiedad.
+- **Búsqueda inicial:** PostgreSQL con índices, búsqueda de texto y filtros; se evaluará Meilisearch solo cuando el catálogo lo necesite.
+- **Mapas:** Mapbox detrás de una interfaz `ProveedorDeMapas`, para poder cambiar de proveedor sin reescribir el dominio.
+- **Correo:** proveedor transaccional desacoplado mediante `ServicioDeCorreo`.
+- **Pruebas:** Vitest para dominio y Playwright para flujos críticos del navegador.
+- **Despliegue:** Vercel para la aplicación web y un dominio propio como `casa.gavrion.app`.
+- **Repositorio:** Git independiente: `casa-gavrion`.
+- **CI/CD:** validaciones automáticas de tipos, lint, pruebas y build antes de cada despliegue.
 
-La elección concreta de proveedor puede cerrarse al iniciar el repositorio; lo importante es que ninguna variable, tabla o credencial provenga del SaaS actual.
+Este será el stack oficial de desarrollo. La plantilla estática actual es únicamente un prototipo visual; la aplicación real se construirá con este stack. Se creará un proyecto Supabase nuevo para Casa Gavrion: no se reutilizarán el proyecto, las tablas, las claves, los usuarios, los buckets ni las políticas del CRM actual.
 
 ## 6. Módulos de dominio
 
 - `identidad`: cuentas, perfiles, sesiones y roles.
 - `catalogo`: propiedades, tipos, características, regiones y medios.
+- `territorio`: 18 departamentos, 298 municipios y ubicaciones locales jerárquicas de Honduras.
 - `publicacion`: revisión, verificación, publicación, pausa y archivo.
 - `busqueda`: filtros, ordenamiento y propiedades destacadas.
 - `consultas`: consultas de interesados y asignación.
 - `visitas`: solicitudes, disponibilidad y estados de visita.
 - `oportunidades`: seguimiento comercial y etapas.
-- `comisiones`: reglas, estimaciones y liquidación futura.
+- `afiliaciones`: registro, revisión y aprobación de asesores.
+- `autorizaciones`: permisos del propietario para promocionar un inmueble.
+- `comisiones`: reglas, distribución, aprobación y liquidación entre participantes.
 - `moderacion`: revisión administrativa, reportes y auditoría.
 - `notificaciones`: correo y notificaciones internas desacopladas.
 
@@ -147,14 +173,32 @@ La elección concreta de proveedor puede cerrarse al iniciar el repositorio; lo 
 
 | Rol | Responsabilidad principal |
 |---|---|
-| `comprador` | Buscar, guardar, consultar y solicitar visitas |
-| `arrendatario` | Buscar, guardar, consultar y solicitar visitas de alquiler |
-| `propietario` | Administrar propiedades propias y atender solicitudes |
-| `asesor` | Gestionar inventario asignado, consultas, visitas y oportunidades |
-| `administrador` | Moderar, verificar, configurar catálogos y consultar métricas |
-| `super_administrador` | Administrar configuración sensible y operadores |
+| `comprador` / `arrendatario` | Buscar, guardar, consultar y solicitar visitas |
+| `propietario` | Registrar inmuebles, autorizar su promoción y atender solicitudes |
+| `asesor` | Afiliarse, captar propiedades autorizadas, promover inventario y cerrar operaciones |
+| Capacidad `captador` | Conseguir el inmueble, documentar la autorización y registrarlo |
+| Capacidad `cerrador` | Atender al comprador, coordinar visitas y acompañar el cierre |
+| `administrador_operaciones` | Verificar documentos, aprobar asesores, autorizar publicaciones y asignar participantes |
+| `administrador_financiero` | Calcular, aprobar y registrar comisiones y pagos |
+| `administrador` | Acceso operativo general y moderación transversal |
+| `super_administrador` | Administrar configuración sensible, permisos y operadores |
 
 Los permisos se aplicarán en el servidor por recurso y acción. Ocultar una pantalla en el frontend nunca será la única protección.
+
+El acceso público funciona en dos pasos: primero se crea una cuenta con correo y contraseña o con Google; después la persona elige un único perfil público: `comprador`, `propietario` o `asesor`. Los perfiles de operaciones, finanzas y superadministración nunca se ofrecen en el registro y solo pueden ser asignados internamente.
+
+Un asesor no se divide en dos cuentas: mantiene el rol `asesor` y sus capacidades `captador` y `cerrador` se habilitan por separado después de la afiliación. Cada propiedad puede tener un captador y un cerrador distintos, con porcentajes de comisión independientes.
+
+### Flujo de afiliación y publicación
+
+1. La persona crea una cuenta o inicia sesión con Google.
+2. Elige `comprador`, `propietario` o `asesor`.
+3. Si elige asesor, envía sus datos y documentación a `afiliaciones_asesor`.
+4. Operaciones revisa la solicitud y habilita `puede_captar` y/o `puede_cerrar`.
+5. El asesor registra la propiedad y solicita autorización al propietario.
+6. Operaciones verifica información, documentos e imágenes.
+7. La propiedad pasa a `publicada` y queda disponible para compradores y asesores.
+8. Al avanzar una oportunidad, Finanzas crea la comisión, la distribuye y registra el pago.
 
 ## 8. Estados principales
 
@@ -163,6 +207,12 @@ Los permisos se aplicarán en el servidor por recurso y acción. Ocultar una pan
 `draft` → `in_review` → `verified` → `published` → `paused` → `archived`
 
 Una propiedad puede volver de `published` a `in_review` si cambia información sensible como precio, ubicación o disponibilidad.
+
+### Territorio de Honduras
+
+La base de datos usa una jerarquía de ubicaciones: `departamento` → `municipio` → `colonia`, `barrio`, `aldea`, `caserio` o `zona`. Se cargan los 18 departamentos y los 298 municipios; las ubicaciones locales se administran como hijos del municipio para evitar guardar zonas como texto libre.
+
+El catálogo territorial se basa en la división política reportada por el Instituto Nacional de Estadística de Honduras. [INE Honduras](https://ine.gob.hn/wp-content/uploads/2026/01/Publicacion-del-Directorio-DEE-Honduras-2024.pdf)
 
 ### Consulta
 
@@ -181,6 +231,7 @@ Una propiedad puede volver de `published` a `in_review` si cambia información s
 ### Públicas
 
 - `/`
+- `/perfiles` (selector de vistas para revisión local y documentación del producto)
 - `/propiedades`
 - `/propiedades/[slug]`
 - `/asesores/[slug]`
@@ -207,11 +258,25 @@ Una propiedad puede volver de `published` a `in_review` si cambia información s
 ### Asesor
 
 - `/asesor`
+- `/asesor/afiliacion`
 - `/asesor/propiedades`
+- `/asesor/propiedades/nueva`
 - `/asesor/consultas`
 - `/asesor/visitas`
 - `/asesor/oportunidades`
+- `/asesor/cierres`
 - `/asesor/comisiones`
+
+### Operaciones y finanzas
+
+- `/operaciones`
+- `/operaciones/afiliaciones`
+- `/operaciones/autorizaciones`
+- `/operaciones/asignaciones`
+- `/finanzas`
+- `/finanzas/comisiones`
+- `/finanzas/pagos`
+- `/finanzas/reportes`
 
 ### Administración
 

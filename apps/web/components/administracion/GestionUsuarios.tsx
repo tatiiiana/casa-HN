@@ -1,0 +1,17 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+type Usuario = { id: string; rol: string; nombre_publico: string; telefono?: string; esta_activo: boolean; perfil_configurado: boolean; creado_en: string };
+const roles = ["comprador", "propietario", "asesor", "administrador", "administrador_operaciones", "administrador_financiero", "super_administrador"];
+
+export default function GestionUsuarios() {
+  const [usuarios, setUsuarios] = useState<Usuario[]>([]);
+  const [busqueda, setBusqueda] = useState("");
+  const [mensaje, setMensaje] = useState("Cargando usuarios…");
+  useEffect(() => { void fetch("/api/administracion/usuarios", { cache: "no-store" }).then((respuesta) => respuesta.json()).then((resultado) => { setUsuarios((resultado.usuarios || []) as Usuario[]); setMensaje(resultado.error || ""); }); }, []);
+  async function actualizar(id: string, cambios: Record<string, unknown>) { const respuesta = await fetch(`/api/administracion/usuarios/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cambios) }); const resultado = await respuesta.json(); if (!respuesta.ok) { setMensaje(resultado.error || "No pudimos actualizar el usuario."); return; } setUsuarios((actuales) => actuales.map((usuario) => usuario.id === id ? { ...usuario, ...resultado.usuario } : usuario)); setMensaje("Usuario actualizado."); }
+  const visibles = usuarios.filter((usuario) => `${usuario.nombre_publico} ${usuario.rol} ${usuario.telefono || ""}`.toLowerCase().includes(busqueda.toLowerCase()));
+  return <main className="panel panel-operativo"><header className="barra-panel"><Link className="marca" href="/administracion">← Casa <b>Gavrion</b></Link><Link className="enlace-flecha" href="/administracion/auditoria">Auditoría ↗</Link></header><div className="cabecera-lista-real"><div><p className="ceja">Superadministración</p><h1>Usuarios y permisos</h1><p className="subtitulo-panel">Administra perfiles, roles internos y estado de acceso de la red Casa Gavrion.</p></div><input className="buscador-panel" value={busqueda} onChange={(evento) => setBusqueda(evento.target.value)} placeholder="Buscar usuario o rol" /></div>{mensaje && <p className="mensaje-centro">{mensaje}</p>}<section className="lista-centro-real">{visibles.length === 0 ? <div className="estado-vacio-real"><h2>No hay usuarios para mostrar.</h2><p>Cuando se registren cuentas, aparecerán aquí.</p></div> : visibles.map((usuario) => <article className="tarjeta-centro-real" key={usuario.id}><div className="tarjeta-centro-cabecera"><div><p className="ceja">{usuario.esta_activo ? "Activo" : "Desactivado"}</p><h2>{usuario.nombre_publico}</h2><p>{usuario.telefono || "Sin teléfono"} · {usuario.perfil_configurado ? "Perfil configurado" : "Perfil pendiente"}</p></div><span className={`estado-centro ${usuario.esta_activo ? "estado-publicada" : "estado-pausada"}`}>{usuario.esta_activo ? "Acceso activo" : "Sin acceso"}</span></div><div className="acciones-centro"><label>Rol<select value={usuario.rol} onChange={(evento) => void actualizar(usuario.id, { rol: evento.target.value })}>{roles.map((rol) => <option value={rol} key={rol}>{rol.replaceAll("_", " ")}</option>)}</select></label><button className="boton-pequeno" type="button" onClick={() => void actualizar(usuario.id, { estaActivo: !usuario.esta_activo })}>{usuario.esta_activo ? "Desactivar acceso" : "Activar acceso"}</button></div></article>)}</section></main>;
+}

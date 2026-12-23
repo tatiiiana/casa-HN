@@ -1,0 +1,7 @@
+import PanelRol from "@/components/panel/PanelRol";
+import { exigirRol } from "@/lib/autorizacion";
+
+export default async function FinanzasPage() {
+  await exigirRol(["administrador", "administrador_financiero", "super_administrador"]);
+  return <PanelRol etiqueta="Administrador financiero" avatar="FN" color="#93694a" titulo="Cada cierre, con claridad." subtitulo="Calcula, aprueba y registra la distribución de comisiones entre Casa Gavrion, captadores y cerradores." metricas={[{ etiqueta: "Proyectadas", valor: "HNL 0", detalle: "comisiones estimadas" }, { etiqueta: "Por aprobar", valor: "0", detalle: "operaciones pendientes" }, { etiqueta: "Pagadas", valor: "HNL 0", detalle: "en este periodo" }, { etiqueta: "Participantes", valor: "0", detalle: "por liquidar" }]} acciones={[{ href: "/finanzas/comisiones", etiqueta: "Control", titulo: "Gestionar comisiones", detalle: "Revisa porcentajes y montos." }, { href: "/finanzas/pagos", etiqueta: "Liquidación", titulo: "Registrar pagos", detalle: "Marca liquidaciones realizadas." }, { href: "/finanzas/reportes", etiqueta: "Análisis", titulo: "Ver reportes", detalle: "Consulta el desempeño de la red." }]} actividad={[{ estado: "Periodo actual", titulo: "No hay comisiones pendientes", detalle: "Las operaciones aprobadas aparecerán para cálculo." }, { estado: "Regla financiera", titulo: "Captador y cerrador se registran por separado", detalle: "Cada participación conserva su porcentaje y estado de pago." }]} />;
+}

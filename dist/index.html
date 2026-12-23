@@ -8,7 +8,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="local-preview.css" />
+    <link rel="stylesheet" href="roles.css" />
+    <link rel="stylesheet" href="catalogo-fixes.css" />
+    <link rel="stylesheet" href="vip.css" />
   </head>
   <body>
     <header class="barra-navegacion">
@@ -19,21 +23,24 @@
       <nav class="navegacion" aria-label="Navegación principal">
         <a href="#propiedades">Propiedades</a>
         <a href="#zonas">Zonas</a>
+        <a href="#participar">Participa</a>
         <a href="#proceso">Cómo funciona</a>
       </nav>
       <div class="acciones-navegacion">
-        <a class="enlace-sutil" href="#publicar">Publicar propiedad</a>
-        <button class="boton boton-oscuro boton-pequeno" data-open-login>Ingresar</button>
+        <a class="enlace-sutil" href="acceso.html?modo=registro">Publicar propiedad</a>
+        <a class="boton boton-oscuro boton-pequeno" href="acceso.html?modo=login">Ingresar</a>
       </div>
       <button class="menu-movil" aria-label="Abrir menú">☰</button>
     </header>
 
+    <div class="aviso-entorno-local"><span>●</span> Entorno local activo · catálogo preparado para Supabase</div>
+
     <main id="inicio">
       <section class="hero">
         <div class="hero-contenido">
-          <p class="ceja"><span class="punto-verde"></span> Una forma más humana de encontrar hogar</p>
+          <p class="ceja"><span class="punto-verde"></span> Compra · alquila · publica en Honduras</p>
           <h1>El lugar donde<br /><em>empieza tu próxima historia.</em></h1>
-          <p class="hero-descripcion">Explora propiedades que hacen sentido para tu vida, con información clara y personas que realmente te acompañan.</p>
+          <p class="hero-descripcion">Encuentra, vende o alquila propiedades en Honduras, con información clara y personas que realmente te acompañan.</p>
           <div class="buscador" role="search">
             <div class="campo-busqueda campo-principal">
               <span class="icono">⌕</span>
@@ -43,11 +50,11 @@
             <div class="campo-busqueda"><span class="icono">⌂</span><div><label for="operacion">Operación</label><select id="operacion"><option>Comprar</option><option>Alquilar</option></select></div></div>
             <button class="boton boton-verde boton-buscar" data-search>Buscar propiedades <span>→</span></button>
           </div>
-          <div class="hero-nota"><span>✦</span> Propiedades verificadas · Asesores de confianza · Decisiones sin presión</div>
+          <div class="hero-nota"><span>✦</span> Marketplace inmobiliario · Propiedades verificadas · Asesores de confianza</div>
         </div>
         <div class="hero-imagen">
           <div class="imagen-casa"></div>
-          <div class="tarjeta-flotante tarjeta-ubicacion"><span class="pin">⌖</span><div><strong>Zona 10, Ciudad de Guatemala</strong><small>Una selección para comenzar</small></div></div>
+          <div class="tarjeta-flotante tarjeta-ubicacion"><span class="pin">⌖</span><div><strong>Lomas del Guijarro, Honduras</strong><small>Una selección para comenzar</small></div></div>
           <div class="tarjeta-flotante tarjeta-cita"><span class="cita-icono">↗</span><div><strong>Tu próxima visita</strong><small>Se agenda en minutos</small></div><span class="flecha">→</span></div>
         </div>
       </section>
@@ -57,27 +64,31 @@
       </section>
 
       <section class="seccion propiedades" id="propiedades">
-        <div class="encabezado-seccion"><div><p class="ceja">Selección Casa Gavrion</p><h2>Espacios que se<br /><em>sienten como tú.</em></h2></div><a href="#propiedades" class="enlace-flecha">Ver todas las propiedades <span>↗</span></a></div>
-        <div class="filtros"><button class="filtro activo">Destacadas</button><button class="filtro">Recién llegadas</button><button class="filtro">Para invertir</button><button class="filtro">Casas</button><button class="filtro">Apartamentos</button></div>
+        <div class="encabezado-seccion"><div><p class="ceja">Catálogo Casa Gavrion · Nueva versión</p><h2>Espacios que se<br /><em>sienten como tú.</em></h2></div><a href="#propiedades" class="enlace-flecha">Ver todas las propiedades <span>↗</span></a></div>
+        <div class="filtros"><button class="filtro activo" data-filtro="destacadas">Destacadas</button><button class="filtro" data-filtro="recientes">Recién llegadas</button><button class="filtro" data-filtro="inversion">Para invertir</button><button class="filtro" data-filtro="casas">Casas</button><button class="filtro" data-filtro="apartamentos">Apartamentos</button></div>
         <div class="rejilla-propiedades">
-          <article class="tarjeta-propiedad grande"><div class="foto-propiedad foto-uno"><span class="etiqueta">Destacada</span><button class="guardar" aria-label="Guardar propiedad">♡</button></div><div class="datos-propiedad"><div><p class="tipo-propiedad">Venta · Zona 15</p><h3>Casa Encino</h3><p class="detalle">4 habitaciones · 3.5 baños · 320 m²</p></div><strong class="precio">$485,000</strong></div></article>
-          <article class="tarjeta-propiedad"><div class="foto-propiedad foto-dos"><button class="guardar" aria-label="Guardar propiedad">♡</button></div><div class="datos-propiedad"><div><p class="tipo-propiedad">Venta · Zona 10</p><h3>Vértice 10</h3><p class="detalle">2 habitaciones · 2 baños · 118 m²</p></div><strong class="precio">$219,000</strong></div></article>
-          <article class="tarjeta-propiedad"><div class="foto-propiedad foto-tres"><button class="guardar" aria-label="Guardar propiedad">♡</button></div><div class="datos-propiedad"><div><p class="tipo-propiedad">Alquiler · Zona 14</p><h3>Árbol Apartamento</h3><p class="detalle">3 habitaciones · 2.5 baños · 176 m²</p></div><strong class="precio">$1,850 <small>/ mes</small></strong></div></article>
+          <article class="tarjeta-propiedad grande" data-categorias="destacadas casas inversion venta" data-propiedad><a class="foto-propiedad foto-uno" href="propiedad.html?slug=casa-encino" aria-label="Ver Casa Encino"><span class="etiqueta">Destacada</span></a><div class="datos-propiedad"><div><p class="tipo-propiedad">Venta · Lomas del Guijarro</p><h3><a href="propiedad.html?slug=casa-encino">Casa Encino</a></h3><p class="detalle">4 habitaciones · 3.5 baños · 320 m²</p><a class="enlace-propiedad" href="propiedad.html?slug=casa-encino">Ver propiedad <span>→</span></a></div><strong class="precio">HNL 4,850,000</strong></div></article>
+          <article class="tarjeta-propiedad" data-categorias="recientes apartamentos inversion venta" data-propiedad><a class="foto-propiedad foto-dos" href="propiedad.html?slug=vertice-10" aria-label="Ver Vértice 10"></a><div class="datos-propiedad"><div><p class="tipo-propiedad">Venta · Río de Piedras</p><h3><a href="propiedad.html?slug=vertice-10">Vértice 10</a></h3><p class="detalle">2 habitaciones · 2 baños · 118 m²</p><a class="enlace-propiedad" href="propiedad.html?slug=vertice-10">Ver propiedad <span>→</span></a></div><strong class="precio">HNL 5,450,000</strong></div></article>
+          <article class="tarjeta-propiedad" data-categorias="recientes apartamentos alquiler" data-propiedad><a class="foto-propiedad foto-tres" href="propiedad.html?slug=arbol-apartamento" aria-label="Ver Árbol Apartamento"></a><div class="datos-propiedad"><div><p class="tipo-propiedad">Alquiler · Palmira</p><h3><a href="propiedad.html?slug=arbol-apartamento">Árbol Apartamento</a></h3><p class="detalle">3 habitaciones · 2.5 baños · 176 m²</p><a class="enlace-propiedad" href="propiedad.html?slug=arbol-apartamento">Ver propiedad <span>→</span></a></div><strong class="precio">HNL 28,000 <small>/ mes</small></strong></div></article>
         </div>
       </section>
 
-      <section class="seccion zonas" id="zonas"><div class="encabezado-seccion"><div><p class="ceja">Explora por ubicación</p><h2>Conoce los lugares<br /><em>que te están esperando.</em></h2></div><p class="texto-lateral">Cada zona tiene una personalidad. Encuentra la que se parece a tu forma de vivir.</p></div><div class="rejilla-zonas"><a class="zona zona-principal" href="#propiedades"><span>01</span><div><h3>Ciudad de Guatemala</h3><small>1,280 propiedades</small></div><b>↗</b></a><a class="zona zona-secundaria" href="#propiedades"><span>02</span><div><h3>Antigua Guatemala</h3><small>342 propiedades</small></div><b>↗</b></a><a class="zona zona-tercera" href="#propiedades"><span>03</span><div><h3>Carretera a El Salvador</h3><small>219 propiedades</small></div><b>↗</b></a></div></section>
+      <section class="seccion red-casa" id="participar"><div class="encabezado-seccion"><div><p class="ceja">La red Casa Gavrion</p><h2>Una propiedad.<br /><em>Más posibilidades.</em></h2></div><p class="texto-lateral">En Honduras, cada persona puede participar desde el rol que mejor representa su historia.</p></div><div class="rejilla-roles"><article><span>01</span><h3>Propietario</h3><p>Registra tu inmueble o autoriza a un asesor para promocionarlo.</p></article><article><span>02</span><h3>Asesor inmobiliario</h3><p>Capta propiedades, amplía tu inventario, atiende clientes y acompaña cierres.</p></article><article><span>03</span><h3>Comprador o inquilino</h3><p>Encuentra, consulta y solicita una visita con confianza.</p></article></div><a class="boton boton-oscuro" href="acceso.html?modo=registro">Quiero ser asesor <span>→</span></a></section>
+
+      <section class="seccion zonas" id="zonas"><div class="encabezado-seccion"><div><p class="ceja">Explora por ubicación</p><h2>Conoce los lugares<br /><em>que te están esperando.</em></h2></div><p class="texto-lateral">Desde departamentos y municipios hasta colonias y zonas, encuentra el lugar que se parece a tu forma de vivir.</p></div><div class="rejilla-zonas"><a class="zona zona-principal" href="#propiedades"><span>01</span><div><h3>Francisco Morazán</h3><small>Distrito Central · Tegucigalpa</small></div><b>↗</b></a><a class="zona zona-secundaria" href="#propiedades"><span>02</span><div><h3>Cortés</h3><small>San Pedro Sula · Valle de Sula</small></div><b>↗</b></a><a class="zona zona-tercera" href="#propiedades"><span>03</span><div><h3>Atlántida</h3><small>La Ceiba · Costa Caribe</small></div><b>↗</b></a></div></section>
 
       <section class="seccion proceso" id="proceso"><div class="proceso-intro"><p class="ceja">La experiencia Casa Gavrion</p><h2>Encontrar hogar<br /><em>puede sentirse bien.</em></h2><p>De la primera búsqueda a las llaves en tu mano, hacemos que cada paso sea claro, acompañado y tuyo.</p><a class="boton boton-oscuro" href="#propiedades">Comenzar a explorar <span>→</span></a></div><div class="pasos"><div class="paso"><span>01</span><div><h3>Descubre</h3><p>Filtra lo que buscas y encuentra espacios que encajan con tu vida.</p></div></div><div class="paso"><span>02</span><div><h3>Conecta</h3><p>Habla con un asesor que conoce la propiedad y tu zona.</p></div></div><div class="paso"><span>03</span><div><h3>Decide</h3><p>Visita, pregunta y elige con toda la información a tu alcance.</p></div></div></div></section>
 
-      <section class="seccion publicar" id="publicar"><div class="publicar-forma"></div><div><p class="ceja">¿Tienes una propiedad?</p><h2>Tu espacio merece<br /><em>ser encontrado.</em></h2><p>Publica tu propiedad con Casa Gavrion y llega a personas que están buscando exactamente lo que tú ofreces.</p><button class="boton boton-verde" data-open-publish>Quiero publicar mi propiedad <span>→</span></button></div><div class="sello">Casa<br /><b>Gavrion</b><small>Hecho para encontrar</small></div></section>
+      <section class="seccion publicar" id="publicar"><div class="publicar-forma"></div><div><p class="ceja">Vende o alquila tu propiedad</p><h2>Tu espacio merece<br /><em>ser encontrado.</em></h2><p>Publica tu propiedad con Casa Gavrion y llega a compradores e inquilinos que están buscando exactamente lo que tú ofreces.</p><a class="boton boton-verde" href="acceso.html?modo=registro">Quiero vender o alquilar <span>→</span></a></div><div class="sello">Casa<br /><b>Gavrion</b><small>Marketplace Honduras</small></div></section>
     </main>
 
-    <footer class="pie"><div class="marca"><span class="marca-simbolo">⌂</span><span>Casa <b>Gavrion</b></span></div><p>Encuentra tu lugar.<br />Vive tu historia.</p><div><a href="#propiedades">Propiedades</a><a href="#zonas">Zonas</a><a href="#publicar">Publicar</a><a href="#inicio">Volver arriba ↑</a></div><small>© 2026 Casa Gavrion · Una experiencia independiente de Gavrion</small></footer>
+    <footer class="pie"><div class="marca"><span class="marca-simbolo">⌂</span><span>Casa <b>Gavrion</b></span></div><p>Encuentra tu lugar.<br />Vive tu historia.</p><div><a href="#propiedades">Propiedades</a><a href="#zonas">Zonas</a><a href="acceso.html?modo=registro">Publicar</a><a href="acceso.html?modo=registro">Crear cuenta</a><a href="#inicio">Volver arriba ↑</a></div><small>© 2026 Casa Gavrion · Una experiencia independiente de Gavrion</small></footer>
 
     <dialog class="modal" id="modal-login"><button class="cerrar" data-close>×</button><p class="ceja">Bienvenido de vuelta</p><h2>Continúa tu<br /><em>búsqueda.</em></h2><form><label>Correo electrónico<input type="email" placeholder="tu@correo.com" required /></label><label>Contraseña<input type="password" placeholder="••••••••" required /></label><button class="boton boton-verde" type="submit">Ingresar <span>→</span></button></form><p class="modal-pie">¿Aún no tienes cuenta? <a href="#">Regístrate aquí</a></p></dialog>
-    <dialog class="modal" id="modal-publicar"><button class="cerrar" data-close>×</button><p class="ceja">Publica con nosotros</p><h2>Comienza con<br /><em>tu propiedad.</em></h2><form><label>Tu nombre<input type="text" placeholder="Nombre completo" required /></label><label>Correo electrónico<input type="email" placeholder="tu@correo.com" required /></label><label>Cuéntanos sobre la propiedad<textarea placeholder="Zona, tipo de propiedad y operación"></textarea></label><button class="boton boton-verde" type="submit">Enviar solicitud <span>→</span></button></form></dialog>
+    <dialog class="modal modal-afiliacion" id="modal-publicar"><button class="cerrar" data-close aria-label="Cerrar">×</button><div class="afiliacion-paso activo" data-afiliacion-paso="1"><p class="ceja">Únete a Casa Gavrion</p><h2>Empieza en<br /><em>pocos pasos.</em></h2><p class="modal-intro">Elige cómo quieres participar. Creamos un perfil sencillo y te dejamos listo para publicar.</p><div class="opciones-afiliacion"><button type="button" class="opcion-afiliacion" data-rol-afiliacion="propietario"><span>⌂</span><strong>Vender o alquilar</strong><small>Publica tu propiedad y llega a compradores o inquilinos.</small></button><button type="button" class="opcion-afiliacion" data-rol-afiliacion="asesor"><span>↗</span><strong>Ser asesor inmobiliario</strong><small>Crea tu perfil, sube propiedades y participa en todo el proceso.</small></button></div><p class="pasos-afiliacion"><b>01</b> Elige tu camino <span>→</span> <b>02</b> Crea tu perfil <span>→</span> <b>03</b> Publica</p></div><div class="afiliacion-paso" data-afiliacion-paso="2"><button type="button" class="volver-afiliacion" data-afiliacion-anterior>← Cambiar opción</button><p class="ceja">Perfil rápido · <span data-rol-etiqueta>Asesor inmobiliario</span></p><h2><span data-rol-titulo>Empieza como asesor.</span></h2><p class="modal-intro">Solo necesitamos lo esencial para abrir tu perfil. Después podrás completar más información cuando quieras.</p><form data-afiliacion-form><input type="hidden" name="rol" data-rol-input value="asesor" /><label>Tu nombre<input name="nombre" type="text" placeholder="Nombre completo" required /></label><label>Correo electrónico<input name="correo" type="email" placeholder="tu@correo.com" required /></label><label>WhatsApp (opcional)<input name="telefono" type="tel" placeholder="+504 0000-0000" /></label><div class="campos-afiliacion-rol" data-campos-rol="propietario"><label>¿Qué quieres hacer?<select name="operacion"><option value="venta">Vender</option><option value="alquiler">Alquilar</option></select></label><label>Zona o municipio<input name="ubicacion" type="text" placeholder="Municipio, colonia o zona" /></label></div><div class="campos-afiliacion-rol" data-campos-rol="asesor"><label>¿Dónde trabajas?<input name="zona_asesor" type="text" placeholder="Departamento, municipio o zona" /></label><label>Cuéntanos brevemente sobre ti<textarea name="perfil" placeholder="Tu experiencia o las zonas que conoces"></textarea></label></div><label class="carga-fotos-afiliacion">Fotos para comenzar (opcional)<input type="file" accept="image/*" multiple data-fotos-afiliacion /><small>Podrás subir más fotos después desde tu perfil.</small></label><label class="check-politicas"><input type="checkbox" name="politicas" required /> <span>He leído y acepto las <button type="button" class="enlace-politicas" data-open-policy>políticas de Casa Gavrion</button>.</span></label><button class="boton boton-verde" type="submit">Crear mi perfil <span>→</span></button></form></div><div class="afiliacion-paso" data-afiliacion-paso="3"><p class="ceja">Perfil creado</p><h2>Ya puedes<br /><em>empezar.</em></h2><p class="modal-intro" data-confirmacion-afiliacion>Tu perfil está listo para publicar en Casa Gavrion.</p><div class="lista-siguiente"><div><b>01</b><span>Perfil activo para comenzar</span></div><div><b>02</b><span>Sube fotos de tus propiedades</span></div><div><b>03</b><span>Completa los datos cuando quieras</span></div></div><label class="boton boton-verde boton-cargar-fotos">Subir fotos ahora <input type="file" accept="image/*" multiple data-fotos-final /></label><p class="fotos-seleccionadas" data-fotos-seleccionadas>Sin fotos seleccionadas todavía.</p><button type="button" class="boton boton-oscuro boton-continuar" data-close>Volver al catálogo <span>→</span></button></div></dialog>
+    <dialog class="modal modal-politicas" id="modal-politicas"><button class="cerrar" data-close aria-label="Cerrar">×</button><p class="ceja">Antes de publicar</p><h2>Políticas claras<br /><em>para participar.</em></h2><div class="politicas-contenido"><p>Casa Gavrion revisa la información básica de cada propiedad antes de mostrarla públicamente.</p><ul><li>Solo publica inmuebles propios o con autorización del propietario.</li><li>Usa fotos y datos reales, actuales y relacionados con la propiedad.</li><li>No compartimos tus datos fuera de la operación sin autorización.</li><li>Podemos solicitar documentos para verificar una publicación.</li></ul></div><button type="button" class="boton boton-verde" data-close>Entendido <span>→</span></button></dialog>
     <div class="toast" role="status"></div>
-    <script src="/script.js"></script>
+    <script src="script.js"></script>
+    <script src="vip.js"></script>
   </body>
 </html>

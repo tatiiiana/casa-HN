@@ -1,0 +1,14 @@
+.preguntas-propiedad{box-sizing:border-box;min-width:0;width:100%;max-width:100%;overflow:hidden}
+.preguntas-propiedad{padding:42px clamp(22px,4vw,48px) 46px;margin:28px 0 58px;border:1px solid rgba(24,37,33,.1);border-radius:18px;background:#f7f9f7;box-shadow:0 12px 28px rgba(39,53,44,.05)}
+.preguntas-propiedad h2{font-size:clamp(34px,3.2vw,46px);line-height:1.04;letter-spacing:-.055em;margin-bottom:14px}
+.preguntas-propiedad>.subtitulo-preguntas{font-size:14px;line-height:1.6;max-width:620px;margin-bottom:20px}
+.sugerencias-preguntas{gap:10px;margin:20px 0}
+.sugerencias-preguntas button{padding:12px 18px;font-size:13px}
+.formulario-preguntas{gap:12px}
+.formulario-preguntas input{padding:14px;font-size:14px}
+.formulario-preguntas .boton-dorado{min-height:48px;padding:12px 20px}
+.preguntas-propiedad h2,.preguntas-propiedad p{overflow-wrap:anywhere}
+.formulario-preguntas{grid-template-columns:minmax(0,1fr) minmax(130px,auto);width:100%;min-width:0;align-items:stretch}
+.formulario-preguntas input{width:100%;min-width:0;box-sizing:border-box}
+.formulario-preguntas .boton-dorado{min-width:130px;white-space:nowrap}
+@media(max-width:900px){.formulario-preguntas{grid-template-columns:1fr}.formulario-preguntas .boton-dorado{width:100%}.preguntas-propiedad{padding-inline:22px}.sugerencias-preguntas button{max-width:100%;white-space:normal}}

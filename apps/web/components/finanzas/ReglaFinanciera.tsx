@@ -1,0 +1,15 @@
+"use client";
+
+import { useEffect, useState, type FormEvent } from "react";
+
+type Regla = { porcentaje_total_operacion?: number; porcentaje_casa?: number; porcentaje_captacion?: number; porcentaje_cierre?: number };
+
+export default function ReglaFinanciera() {
+  const [regla, setRegla] = useState<Regla>({});
+  const [mensaje, setMensaje] = useState("Cargando regla…");
+  useEffect(() => { void fetch("/api/finanzas/reglas", { cache: "no-store" }).then((respuesta) => respuesta.json()).then((resultado) => { if (resultado.regla) { setRegla(resultado.regla); setMensaje(""); } else setMensaje(resultado.error || "No pudimos cargar la regla."); }); }, []);
+  function cambiar(campo: keyof Regla, valor: string) { setRegla((actual) => ({ ...actual, [campo]: Number(valor) })); }
+  async function guardar(evento: FormEvent) { evento.preventDefault(); const respuesta = await fetch("/api/finanzas/reglas", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ porcentajeTotalOperacion: regla.porcentaje_total_operacion, porcentajeCasa: regla.porcentaje_casa, porcentajeCaptacion: regla.porcentaje_captacion, porcentajeCierre: regla.porcentaje_cierre }) }); const resultado = await respuesta.json(); setMensaje(respuesta.ok ? "Regla financiera actualizada." : resultado.error || "No pudimos guardar la regla."); if (respuesta.ok) setRegla(resultado.regla); }
+  const suma = Number(regla.porcentaje_casa || 0) + Number(regla.porcentaje_captacion || 0) + Number(regla.porcentaje_cierre || 0);
+  return <section className="bloque-finanzas regla-financiera"><div><p className="ceja">Regla oficial configurable</p><h2>Distribución de la comisión</h2><p>Esta configuración alimenta los cálculos de cierres, reportes y la política que consultan los asesores. La distribución debe sumar 100% y cada cambio queda auditado.</p><div className={`suma-regla ${suma === 100 ? "valida" : "invalida"}`}>Distribución actual: {suma.toFixed(1)}% {suma === 100 ? "✓" : "· debe sumar 100%"}</div></div><form className="campos-triples" onSubmit={guardar}><label>% total operación<input type="number" min="0" max="100" step="0.1" value={regla.porcentaje_total_operacion ?? ""} onChange={(evento) => cambiar("porcentaje_total_operacion", evento.target.value)} required /></label><label>% Casa Gavrion<input type="number" min="0" max="100" step="0.1" value={regla.porcentaje_casa ?? ""} onChange={(evento) => cambiar("porcentaje_casa", evento.target.value)} required /></label><label>% captación<input type="number" min="0" max="100" step="0.1" value={regla.porcentaje_captacion ?? ""} onChange={(evento) => cambiar("porcentaje_captacion", evento.target.value)} required /></label><label>% cierre<input type="number" min="0" max="100" step="0.1" value={regla.porcentaje_cierre ?? ""} onChange={(evento) => cambiar("porcentaje_cierre", evento.target.value)} required /></label><button className="boton boton-verde" type="submit" disabled={suma !== 100}>Guardar regla <span>→</span></button></form>{mensaje && <p className="nota-finanzas">{mensaje}</p>}</section>;
+}

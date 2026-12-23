@@ -1,0 +1,7 @@
+import PanelRol from "@/components/panel/PanelRol";
+import { exigirRol } from "@/lib/autorizacion";
+
+export default async function OperacionesPage() {
+  await exigirRol(["administrador", "administrador_operaciones", "super_administrador"]);
+  return <PanelRol etiqueta="Administrador de operaciones" avatar="OP" color="#506e84" titulo="La confianza se verifica." subtitulo="Administra afiliaciones, autorizaciones, inventario y asignaciones comerciales de Casa Gavrion." metricas={[{ etiqueta: "Propiedades", valor: "0", detalle: "pendientes de revisión" }, { etiqueta: "Asesores", valor: "0", detalle: "afiliaciones pendientes" }, { etiqueta: "Autorizaciones", valor: "0", detalle: "por validar" }, { etiqueta: "Cierres", valor: "0", detalle: "operaciones activas" }]} acciones={[{ href: "/administracion/propiedades", etiqueta: "Control", titulo: "Verificar propiedades", detalle: "Revisa documentos, datos y fotografías." }, { href: "/operaciones/afiliaciones", etiqueta: "Red", titulo: "Aprobar asesores", detalle: "Valida perfiles y capacidades comerciales." }, { href: "/operaciones/asignaciones", etiqueta: "Equipo", titulo: "Asignar participantes", detalle: "Relaciona captadores y cerradores." }]} actividad={[{ estado: "Cola operativa", titulo: "No hay propiedades pendientes", detalle: "Las nuevas publicaciones aparecerán aquí para revisión." }, { estado: "Control", titulo: "Revisa autorizaciones antes de publicar", detalle: "Cada inmueble debe tener propietario y permiso verificable." }]} />;
+}

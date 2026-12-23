@@ -1,0 +1,17 @@
+{
+  "name": "casa-gavrion",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "pnpm --dir apps/web dev",
+    "build": "pnpm --dir apps/web build",
+    "start": "pnpm --dir apps/web start",
+    "lint": "pnpm --dir apps/web lint",
+    "typecheck": "pnpm --dir apps/web typecheck",
+    "test": "pnpm --dir apps/web test",
+    "db:types": "pnpm --dir apps/web db:types",
+    "db:push": "pnpm --dir apps/web db:push",
+    "db:test": "pnpm --dir apps/web db:test"
+  }
+}
