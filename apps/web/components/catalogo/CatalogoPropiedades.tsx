@@ -4,13 +4,13 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { PropiedadCatalogo } from "@/lib/datos-demostracion";
 
-export default function CatalogoPropiedades({ propiedades }: { propiedades: PropiedadCatalogo[] }) {
-  const [busqueda, setBusqueda] = useState("");
+export default function CatalogoPropiedades({ propiedades, zona = "" }: { zona?: string; propiedades: PropiedadCatalogo[] }) {
+  const [busqueda, setBusqueda] = useState(zona);
   const [operacion, setOperacion] = useState("todas");
   const [tipo, setTipo] = useState("todos");
   const [precioMaximo, setPrecioMaximo] = useState(10000000);
   const resultados = useMemo(() => propiedades.filter((propiedad) => {
-    const texto = `${propiedad.titulo} ${propiedad.zona}`.toLowerCase();
+    const texto = `${propiedad.titulo} ${propiedad.zona} ${propiedad.ubicacion || ""}`.toLowerCase();
     return (!busqueda || texto.includes(busqueda.toLowerCase())) && (operacion === "todas" || propiedad.operacion.toLowerCase() === operacion) && (tipo === "todos" || propiedad.tipoPropiedad?.toLowerCase() === tipo) && (propiedad.precioNumerico || 0) <= precioMaximo;
   }), [busqueda, operacion, tipo, precioMaximo, propiedades]);
 
@@ -22,6 +22,7 @@ export default function CatalogoPropiedades({ propiedades }: { propiedades: Prop
       <label>Hasta HNL {precioMaximo.toLocaleString("es-HN")}<input type="range" min="10000" max="50000000" step="10000" value={precioMaximo} onChange={(evento) => setPrecioMaximo(Number(evento.target.value))} /></label>
     </div>
     <p className="resultado-catalogo">{resultados.length} propiedades encontradas</p>
+    {!resultados.length && <Link href="/propiedades" className="enlace-flecha" onClick={() => { setBusqueda(""); setOperacion("todas"); setTipo("todos"); setPrecioMaximo(50000000); }}>Ver todas las propiedades →</Link>}
     <div className="rejilla-propiedades rejilla-catalogo">{resultados.map((propiedad) => <Link className="tarjeta-propiedad" href={`/propiedades/${propiedad.slug || propiedad.id}`} key={propiedad.id} aria-label={`Ver detalles de ${propiedad.titulo}`}><div className="foto-propiedad" style={{ backgroundImage: `url(${propiedad.imagen})` }}>{propiedad.destacada && <span className="etiqueta">Destacada</span>}</div><div className="datos-propiedad"><div><p className="tipo-propiedad">{propiedad.operacion} · {propiedad.zona}</p><h3>{propiedad.titulo}</h3><p className="detalle">{propiedad.detalle}</p></div><strong className="precio">{propiedad.precio}</strong></div><span className="ver-propiedad">Ver propiedad <span>→</span></span></Link>)}</div>
   </>;
 }

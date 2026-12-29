@@ -23,7 +23,7 @@ export default async function PropiedadesPage({ searchParams }: { searchParams: 
       <p className="ceja">Catálogo Casa HN</p>
       <h1>Encuentra tu próximo lugar.</h1>
       <p className="subtitulo-catalogo">Explora propiedades verificadas y filtra los espacios que hacen sentido para tu vida.</p>
-      <CatalogoPropiedades propiedades={propiedades} />
+      <CatalogoPropiedades key={valor("zona")} zona={valor("zona")} propiedades={propiedades} />
     </main>
   );
 }

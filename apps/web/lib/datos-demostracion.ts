@@ -3,6 +3,7 @@ export type PropiedadCatalogo = {
   titulo: string;
   operacion: "Venta" | "Alquiler";
   zona: string;
+  ubicacion?: string;
   precio: string;
   detalle: string;
   imagen: string;
@@ -25,6 +26,7 @@ export const propiedadesDemostracion: PropiedadCatalogo[] = [
     titulo: "Casa Encino",
     operacion: "Venta",
     zona: "Lomas del Guijarro",
+    ubicacion: "Tegucigalpa Distrito Central Francisco Morazán",
     precio: "HNL 4,850,000",
     precioNumerico: 4850000,
     tipoPropiedad: "Casa",
@@ -48,6 +50,7 @@ export const propiedadesDemostracion: PropiedadCatalogo[] = [
     titulo: "Vértice 10",
     operacion: "Venta",
     zona: "Río de Piedras",
+    ubicacion: "San Pedro Sula Cortés",
     precio: "HNL 5,450,000",
     precioNumerico: 5450000,
     tipoPropiedad: "Apartamento",
@@ -69,6 +72,7 @@ export const propiedadesDemostracion: PropiedadCatalogo[] = [
     titulo: "Árbol Apartamento",
     operacion: "Alquiler",
     zona: "Palmira",
+    ubicacion: "Tegucigalpa Distrito Central Francisco Morazán",
     precio: "HNL 28,000 / mes",
     precioNumerico: 28000,
     tipoPropiedad: "Apartamento",

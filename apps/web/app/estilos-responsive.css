@@ -17,7 +17,13 @@
 }
 
 @media (max-width: 600px){
-  html,body{max-width:100%;overflow-x:hidden}
+  .hero>*,.seccion>*,.detalle-grid>*,.campo-busqueda>div{min-width:0}
+  .hero,.seccion,.detalle-propiedad,.pagina-catalogo{overflow-wrap:anywhere}
+  .barra-navegacion,.datos-propiedad{flex-wrap:wrap;height:auto;min-height:70px}
+  .tarjeta-flotante{animation:none!important}
+  .publicar .publicar-forma{display:none}
+  .pie>div:nth-child(3){gap:18px}
+  .formulario-contacto input,.formulario-contacto textarea{min-width:0;max-width:100%}
   .barra-navegacion{padding-left:5vw;padding-right:5vw;gap:12px}
   .barra-navegacion .marca{font-size:17px;white-space:nowrap}
   .acciones-navegacion{display:flex!important;gap:8px}
