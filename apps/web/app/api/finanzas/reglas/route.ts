@@ -28,9 +28,9 @@ export async function PATCH(request: Request) {
   if (!actual.user) return NextResponse.json({ error: "Debes iniciar sesión." }, { status: 401 });
   if (!actual.autorizado) return NextResponse.json({ error: "No tienes permisos financieros." }, { status: 403 });
   const resultado = esquemaReglaFinanciera.safeParse(await request.json().catch(() => ({})));
-  if (!resultado.success) return NextResponse.json({ error: "La regla debe sumar 100% entre Casa Gavrion, captación y cierre." }, { status: 400 });
+  if (!resultado.success) return NextResponse.json({ error: "La regla debe sumar 100% entre Casa HN, captación y cierre." }, { status: 400 });
   const d = resultado.data;
-  const { data, error } = await actual.supabase.from("reglas_financieras").update({ nombre: "Regla actual de Casa Gavrion", porcentaje_total_operacion: d.porcentajeTotalOperacion, porcentaje_casa: d.porcentajeCasa, porcentaje_captacion: d.porcentajeCaptacion, porcentaje_cierre: d.porcentajeCierre, actualizado_por: actual.user.id, actualizado_en: new Date().toISOString() }).eq("id", true).select("id,nombre,porcentaje_total_operacion,porcentaje_casa,porcentaje_captacion,porcentaje_cierre,actualizado_en").single();
+  const { data, error } = await actual.supabase.from("reglas_financieras").update({ nombre: "Regla actual de Casa HN", porcentaje_total_operacion: d.porcentajeTotalOperacion, porcentaje_casa: d.porcentajeCasa, porcentaje_captacion: d.porcentajeCaptacion, porcentaje_cierre: d.porcentajeCierre, actualizado_por: actual.user.id, actualizado_en: new Date().toISOString() }).eq("id", true).select("id,nombre,porcentaje_total_operacion,porcentaje_casa,porcentaje_captacion,porcentaje_cierre,actualizado_en").single();
   if (error) return NextResponse.json({ error: "No pudimos guardar la regla financiera." }, { status: 500 });
   return NextResponse.json({ regla: data });
 }

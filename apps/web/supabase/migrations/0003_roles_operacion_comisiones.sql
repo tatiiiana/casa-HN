@@ -1,4 +1,4 @@
--- Roles y relaciones comerciales de Casa Gavrion para Honduras.
+-- Roles y relaciones comerciales de Casa HN para Honduras.
 -- Un asesor mantiene un rol base y sus capacidades (captar/cerrar) se gestionan en su afiliación.
 
 alter type public.rol_usuario add value if not exists 'administrador_operaciones';

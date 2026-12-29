@@ -28,7 +28,7 @@ alter table public.comisiones
 
 create table if not exists public.reglas_financieras (
   id boolean primary key default true check (id = true),
-  nombre text not null default 'Regla base Casa Gavrion',
+  nombre text not null default 'Regla base Casa HN',
   porcentaje_total_operacion numeric(5,2) not null default 5 check (porcentaje_total_operacion between 0 and 100),
   porcentaje_casa numeric(5,2) not null default 40 check (porcentaje_casa between 0 and 100),
   porcentaje_captacion numeric(5,2) not null default 30 check (porcentaje_captacion between 0 and 100),

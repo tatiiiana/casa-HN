@@ -1,9 +1,9 @@
 import { redirect } from "next/navigation";
 import { crearClienteSupabaseServidor } from "@/lib/supabase/servidor";
 
-export type RolCasaGavrion = "comprador" | "arrendatario" | "propietario" | "asesor" | "administrador" | "administrador_operaciones" | "administrador_financiero" | "super_administrador";
+export type RolCasaHN = "comprador" | "arrendatario" | "propietario" | "asesor" | "administrador" | "administrador_operaciones" | "administrador_financiero" | "super_administrador";
 
-export const etiquetasRol: Record<RolCasaGavrion, string> = {
+export const etiquetasRol: Record<RolCasaHN, string> = {
   comprador: "Visitante / comprador",
   arrendatario: "Arrendatario",
   propietario: "Propietario",
@@ -18,12 +18,12 @@ export const rolesAsesor = ["asesor"] as const;
 export const rolesOperaciones = ["administrador", "administrador_operaciones", "super_administrador"] as const;
 export const rolesFinanzas = ["administrador", "administrador_financiero", "super_administrador"] as const;
 
-export async function exigirRol(roles: RolCasaGavrion[]) {
+export async function exigirRol(roles: RolCasaHN[]) {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) return null;
   const supabase = await crearClienteSupabaseServidor();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/iniciar-sesion");
   const { data: perfil } = await supabase.from("perfiles").select("rol,nombre_publico").eq("id", user.id).maybeSingle();
-  if (!perfil || !roles.includes(perfil.rol as RolCasaGavrion)) redirect("/app");
+  if (!perfil || !roles.includes(perfil.rol as RolCasaHN)) redirect("/app");
   return { usuario: user, perfil };
 }

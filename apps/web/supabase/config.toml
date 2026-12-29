@@ -1,4 +1,4 @@
-project_id = "casa-gavrion"
+project_id = "casa-hn"
 
 [api]
 enabled = true
@@ -9,4 +9,4 @@ major_version = 17
 [auth]
 enabled = true
 site_url = "http://localhost:3000"
-additional_redirect_urls = ["https://casa.gavrion.app"]
+additional_redirect_urls = ["https://casa-hn.vercel.app"]

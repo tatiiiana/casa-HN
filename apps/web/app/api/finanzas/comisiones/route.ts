@@ -33,7 +33,7 @@ export async function POST(request: Request) {
   const porcentajeCasa = datos.porcentajeCasa ?? Number(regla.porcentaje_casa);
   const porcentajeCaptacion = datos.porcentajeCaptacion ?? Number(regla.porcentaje_captacion);
   const porcentajeCierre = datos.porcentajeCierre ?? Number(regla.porcentaje_cierre);
-  if (Math.abs(porcentajeCasa + porcentajeCaptacion + porcentajeCierre - 100) > 0.01) return NextResponse.json({ error: "La distribución entre Casa Gavrion, captación y cierre debe sumar 100%." }, { status: 400 });
+  if (Math.abs(porcentajeCasa + porcentajeCaptacion + porcentajeCierre - 100) > 0.01) return NextResponse.json({ error: "La distribución entre Casa HN, captación y cierre debe sumar 100%." }, { status: 400 });
   const sumaPorcentajes = datos.participantes.reduce((total, participante) => total + participante.porcentaje, 0);
   if (sumaPorcentajes > 100.01) return NextResponse.json({ error: "La distribución de participantes no puede superar el 100%." }, { status: 400 });
   const montoCasa = datos.montoTotal * porcentajeCasa / 100;

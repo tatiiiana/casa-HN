@@ -1,6 +1,6 @@
-# Supabase de Casa Gavrion
+# Supabase de Casa HN
 
-Esta carpeta contiene las migraciones del proyecto Supabase exclusivo de Casa Gavrion.
+Esta carpeta contiene las migraciones del proyecto Supabase exclusivo de Casa HN.
 
 ## Flujo inicial
 

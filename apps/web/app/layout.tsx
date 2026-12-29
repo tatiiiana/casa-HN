@@ -3,8 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Casa Gavrion",
-    template: "%s | Casa Gavrion",
+    default: "Casa HN",
+    template: "%s | Casa HN",
   },
   description: "Encuentra propiedades que se sienten como tú.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_URL || "http://localhost:3000"),

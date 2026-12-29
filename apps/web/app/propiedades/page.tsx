@@ -19,8 +19,8 @@ export default async function PropiedadesPage({ searchParams }: { searchParams: 
   });
   return (
     <main className="pagina-catalogo">
-      <div className="barra-catalogo"><Link className="marca" href="/">⌂ Casa <b>Gavrion</b></Link><Link className="enlace-flecha" href="/">Volver al inicio ↗</Link></div>
-      <p className="ceja">Catálogo Casa Gavrion</p>
+      <div className="barra-catalogo"><Link className="marca" href="/">⌂ Casa <b>HN</b></Link><Link className="enlace-flecha" href="/">Volver al inicio ↗</Link></div>
+      <p className="ceja">Catálogo Casa HN</p>
       <h1>Encuentra tu próximo lugar.</h1>
       <p className="subtitulo-catalogo">Explora propiedades verificadas y filtra los espacios que hacen sentido para tu vida.</p>
       <CatalogoPropiedades propiedades={propiedades} />

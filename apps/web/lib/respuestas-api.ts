@@ -5,6 +5,6 @@ export function respuestaError(mensaje: string, status = 500, codigo = "ERROR_AP
 }
 
 export function respuestaErrorInterno(error: unknown, contexto: string, mensaje = "Ocurrió un error inesperado. Intenta de nuevo.") {
-  console.error(`[Casa Gavrion] ${contexto}`, error);
+  console.error(`[Casa HN] ${contexto}`, error);
   return respuestaError(mensaje, 500, "ERROR_INTERNO");
 }

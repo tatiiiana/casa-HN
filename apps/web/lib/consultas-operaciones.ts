@@ -5,7 +5,7 @@ export type PropiedadOperacion = PropiedadCatalogo & { estado: string; esDestaca
 
 export async function obtenerInventarioOperacion(): Promise<PropiedadOperacion[]> {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
-    return propiedadesDemostracion.map((propiedad, indice) => ({ ...propiedad, estado: indice === 0 ? "publicada" : "en_revision", esDestacada: Boolean(propiedad.destacada), propietario: indice === 0 ? "Propietario demo" : "Pendiente de asignar", asesor: indice === 0 ? "Casa Gavrion" : "Sin asesor" }));
+    return propiedadesDemostracion.map((propiedad, indice) => ({ ...propiedad, estado: indice === 0 ? "publicada" : "en_revision", esDestacada: Boolean(propiedad.destacada), propietario: indice === 0 ? "Propietario verificado" : "Pendiente de asignar", asesor: indice === 0 ? "Casa HN" : "Sin asesor" }));
   }
   const supabase = await crearClienteSupabaseServidor();
   const { data, error } = await supabase.from("propiedades").select("id,slug,titulo,operacion,precio,moneda,habitaciones,banos,espacios_estacionamiento,area_construccion,tipo_propiedad,amenidades,url_mapa,estado,es_destacada,regiones(nombre),medios_propiedad(url_publica,es_portada,orden),propietario:perfiles!propiedades_propietario_id_fkey(nombre_publico),asesor:perfiles!propiedades_asesor_id_fkey(nombre_publico)").order("creado_en", { ascending: false });

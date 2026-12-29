@@ -104,4 +104,4 @@ export const esquemaReglaFinanciera = z.object({
   porcentajeCasa: z.coerce.number().min(0).max(100),
   porcentajeCaptacion: z.coerce.number().min(0).max(100),
   porcentajeCierre: z.coerce.number().min(0).max(100),
-}).refine((datos) => datos.porcentajeCasa + datos.porcentajeCaptacion + datos.porcentajeCierre === 100, { message: "Casa Gavrion, captación y cierre deben sumar 100%." });
+}).refine((datos) => datos.porcentajeCasa + datos.porcentajeCaptacion + datos.porcentajeCierre === 100, { message: "Casa HN, captación y cierre deben sumar 100%." });

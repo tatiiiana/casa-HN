@@ -44,7 +44,7 @@ export async function DELETE(_request: Request, contexto: Contexto) {
   if (error) return NextResponse.json({ error: "El archivo fue retirado, pero no pudimos actualizar el catálogo." }, { status: 500 });
   const { error: storageError } = await supabase.storage.from("propiedades").remove([ruta]);
   if (storageError) {
-    console.error("[Casa Gavrion] limpieza pendiente de imagen", { ruta, storageError });
+    console.error("[Casa HN] limpieza pendiente de imagen", { ruta, storageError });
     return NextResponse.json({ ok: true, advertencia: "La imagen salió del catálogo, pero el archivo físico quedó pendiente de limpieza." });
   }
   return NextResponse.json({ ok: true, advertencia: null });

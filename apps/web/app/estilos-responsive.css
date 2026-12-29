@@ -1,0 +1,97 @@
+.tarjeta-propiedad{position:relative;min-width:0}
+.tarjeta-propiedad-enlace{display:block;height:100%;padding-bottom:8px}
+.tarjeta-propiedad-enlace .foto-propiedad{display:block}
+.ver-propiedad{display:flex;align-items:center;gap:10px;color:var(--verde);font-size:12px;margin-top:14px}
+.ver-propiedad span{font-size:18px;line-height:0;transition:transform .2s ease}
+.tarjeta-propiedad:hover .ver-propiedad span{transform:translateX(4px)}
+.acciones-detalle{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.boton-ver-detalle{white-space:nowrap;padding:13px 18px;font-size:12px}
+.detalle-encabezado .guardar-detalle{position:static;flex:none}
+.detalle-encabezado .guardar-detalle.guardada{background:var(--verde);color:#fff}
+
+@media (max-width: 900px){
+  .pagina-catalogo,.detalle-propiedad{padding-left:5vw;padding-right:5vw}
+  .detalle-encabezado{align-items:flex-start}
+  .detalle-grid{gap:38px}
+  .tarjeta-contacto{width:100%}
+}
+
+@media (max-width: 600px){
+  html,body{max-width:100%;overflow-x:hidden}
+  .barra-navegacion{padding-left:5vw;padding-right:5vw;gap:12px}
+  .barra-navegacion .marca{font-size:17px;white-space:nowrap}
+  .acciones-navegacion{display:flex!important;gap:8px}
+  .acciones-navegacion .enlace-sutil{display:none}
+  .acciones-navegacion .boton{padding:10px 13px;font-size:11px}
+  .hero{display:grid!important;grid-template-columns:1fr!important;min-height:0;padding:32px 5vw 58px!important;gap:30px}
+  .hero h1{font-size:clamp(43px,13vw,58px)}
+  .hero-descripcion{font-size:14px;margin:20px 0 24px}
+  .buscador{width:100%;max-width:none;display:block;padding:13px!important}
+  .campo-busqueda{min-height:48px;padding:8px 0;align-items:flex-start}
+  .campo-busqueda label{white-space:normal}
+  .separador{width:100%;height:1px;margin:3px 0}
+  .boton-buscar{width:100%;min-height:48px;margin-top:8px}
+  .hero-imagen{height:auto!important;min-height:0;display:grid;gap:10px;overflow:visible}
+  .imagen-casa{height:300px!important;border-radius:110px 110px 12px 12px}
+  .tarjeta-flotante{position:static!important;inset:auto!important;width:100%;min-width:0;max-width:none;justify-content:flex-start}
+  .tarjeta-flotante .flecha{margin-left:auto}
+  .confianza{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:27px 5vw}
+  .confianza p{grid-column:1/-1;margin:3px 0 0}
+  .seccion{padding:68px 5vw}
+  .encabezado-seccion{margin-bottom:30px}
+  .encabezado-seccion h2{font-size:clamp(36px,11vw,50px)}
+  .rejilla-propiedades,.rejilla-zonas,.proceso{grid-template-columns:1fr!important}
+  .tarjeta-propiedad.grande{grid-column:auto}
+  .foto-propiedad,.grande .foto-propiedad{height:250px!important}
+  .datos-propiedad{align-items:flex-start;padding-top:14px}
+  .datos-propiedad>div{min-width:0}
+  .datos-propiedad h3{font-size:23px}
+  .precio{white-space:normal;text-align:right;font-size:14px;max-width:42%}
+  .ver-propiedad{margin-top:10px}
+  .rejilla-zonas .zona{min-height:220px}
+  .publicar{display:grid!important;grid-template-columns:1fr;gap:24px!important;align-items:start}
+  .publicar-forma{width:125px!important;height:125px!important;margin-bottom:0}
+  .publicar .boton{width:100%}
+  .pie{padding-left:5vw;padding-right:5vw}
+  .modal-afiliacion-local{padding:8px}
+  .modal-afiliacion-local>div{width:100%;max-height:calc(100vh - 16px);padding:34px 20px 24px}
+  .modal-afiliacion-local h2{font-size:clamp(38px,12vw,54px)}
+  .politicas-inline-local{position:static;margin-top:18px;padding:20px}
+  .politicas-inline-local h3{font-size:27px}
+  .pagina-catalogo,.detalle-propiedad{padding:22px 5vw 60px}
+  .barra-catalogo{align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:42px}
+  .barra-catalogo .enlace-flecha{margin-top:0;margin-left:auto}
+  .pagina-catalogo h1{font-size:clamp(46px,13vw,61px)}
+  .subtitulo-catalogo{margin:18px 0 30px}
+  .filtros-catalogo{grid-template-columns:1fr!important;gap:10px;padding:11px}
+  .filtros-catalogo label{padding:4px 2px}
+  .rejilla-catalogo{grid-template-columns:1fr!important}
+  .detalle-encabezado{display:grid!important;grid-template-columns:1fr;gap:18px;margin-bottom:24px}
+  .detalle-encabezado h1{font-size:clamp(45px,13vw,60px)}
+  .acciones-detalle{width:100%;justify-content:space-between}
+  .acciones-detalle .boton-ver-detalle{flex:1}
+  .galeria-propiedad{grid-template-columns:1fr!important;gap:8px;margin-bottom:38px}
+  .galeria-principal{min-height:310px!important}
+  .galeria-secundaria{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .galeria-miniatura{min-height:112px!important}
+  .boton-ver-todas-fotos{right:10px;bottom:10px;font-size:10px;padding:10px 12px}
+  .visor-fotos{padding:62px 12px 48px}
+  .visor-fotos img{max-width:100%;max-height:76vh}
+  .visor-anterior,.visor-siguiente{width:42px;height:42px;font-size:34px}
+  .visor-anterior{left:8px}.visor-siguiente{right:8px}
+  .detalle-grid{grid-template-columns:1fr!important;gap:34px}
+  .resumen-propiedad{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:38px;padding:19px 0}
+  .resumen-propiedad div{border:0;padding:0}
+  .bloque-detalle{padding-bottom:40px;margin-bottom:36px}
+  .bloque-detalle h2,.tarjeta-contacto h2{font-size:clamp(36px,11vw,49px)}
+  .rejilla-amenidades{grid-template-columns:1fr}
+  .mapa-simulado{min-height:210px}
+  .tarjeta-contacto{position:static;padding:22px}
+  .formulario-contacto .boton{width:100%}
+  .preguntas-propiedad{margin:0 0 36px;padding:42px 5vw}
+  .preguntas-propiedad h2{font-size:clamp(36px,11vw,49px)}
+  .sugerencias-preguntas{display:grid;grid-template-columns:1fr;gap:9px}
+  .sugerencias-preguntas button{text-align:left;padding:13px 16px}
+  .formulario-preguntas{grid-template-columns:1fr!important;gap:10px}
+  .formulario-preguntas .boton-dorado{width:100%}
+}
