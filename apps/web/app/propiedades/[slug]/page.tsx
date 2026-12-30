@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import {FichaLocal} from "@/components/InventarioLocal";
 import { obtenerPropiedadPorSlug } from "@/lib/consultas-propiedades";
 import GaleriaPropiedad from "@/components/propiedades/GaleriaPropiedad";
 import PreguntasPropiedad from "@/components/propiedades/PreguntasPropiedad";
@@ -16,6 +17,7 @@ export async function generateMetadata({ params }: PropiedadesPageProps): Promis
 
 export default async function DetallePropiedad({ params }: PropiedadesPageProps) {
   const propiedad = await obtenerPropiedadPorSlug((await params).slug);
+  if (!propiedad && !process.env.NEXT_PUBLIC_SUPABASE_URL && (await params).slug.startsWith("local-")) return <FichaLocal slug={(await params).slug}/>;
   if (!propiedad) notFound();
   const galeria = propiedad.imagenes?.length ? propiedad.imagenes : [propiedad.imagen];
   const amenidades = propiedad.amenidades?.length ? propiedad.amenidades : ["Cocina equipada", "Estacionamiento", "Terraza", "Áreas verdes", "Seguridad 24/7", "Acceso controlado"];

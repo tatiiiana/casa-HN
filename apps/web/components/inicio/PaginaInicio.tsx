@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { propiedadesDemostracion, type PropiedadCatalogo } from "@/lib/datos-demostracion";
+import {useInventario} from "@/components/InventarioLocal";
 
 const zonas = [
   ["Francisco Morazán", "Distrito Central · Tegucigalpa"],
@@ -22,7 +23,8 @@ function leerGuardadasLocales() {
   }
 }
 
-export default function PaginaInicio({ propiedadesIniciales = propiedadesDemostracion }: { propiedadesIniciales?: PropiedadCatalogo[] }) {
+export default function PaginaInicio({ propiedadesIniciales: base = propiedadesDemostracion }: { propiedadesIniciales?: PropiedadCatalogo[] }) {
+  const propiedadesIniciales=useInventario(base);
   const [busqueda, setBusqueda] = useState("");
   const [operacion, setOperacion] = useState("Comprar");
   const [filtro, setFiltro] = useState("Destacadas");
@@ -77,6 +79,7 @@ export default function PaginaInicio({ propiedadesIniciales = propiedadesDemostr
   }
 
   function abrirAfiliacion(rol: RolAfiliacion) {
+    if(!process.env.NEXT_PUBLIC_SUPABASE_URL){window.location.assign("/recorrido?perfil="+(rol==="asesor"?"Asesor":"Propietario"));return}
     setRolAfiliacion(rol);
     setPasoAfiliacion(2);
     setAceptaPoliticas(false);

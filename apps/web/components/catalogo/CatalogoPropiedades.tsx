@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { PropiedadCatalogo } from "@/lib/datos-demostracion";
 
-export default function CatalogoPropiedades({ propiedades, zona = "" }: { zona?: string; propiedades: PropiedadCatalogo[] }) {
+import {useInventario} from "@/components/InventarioLocal";
+export default function CatalogoPropiedades({ propiedades:base, zona = "" }: { zona?: string; propiedades: PropiedadCatalogo[] }) {
+  const propiedades=useInventario(base);
   const [busqueda, setBusqueda] = useState(zona);
   const [operacion, setOperacion] = useState("todas");
   const [tipo, setTipo] = useState("todos");

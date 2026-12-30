@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import {leer,guardar,consultar} from "@/lib/recorrido";
 import { usePathname } from "next/navigation";
 
 type ContactoPropiedadProps = { propiedadId: string; titulo: string; precio: string };
@@ -18,8 +19,31 @@ export default function ContactoPropiedad({ propiedadId, titulo, precio }: Conta
   const ruta = usePathname();
   const [enviando, setEnviando] = useState(false);
 
+  if(!process.env.NEXT_PUBLIC_SUPABASE_URL)return <aside className="tarjeta-contacto" id="contacto-propiedad">
+    <p className="ceja">Sofía Cruz · Compradora</p>
+    <strong className="detalle-precio">{precio}</strong>
+    <p>Consulta a Luis Paz. La conversación solo se guarda en este navegador.</p>
+    <form className="formulario-contacto" onSubmit={enviarConsulta}>
+      <label>Mensaje<textarea required maxLength={500} value={mensaje} onChange={e=>setMensaje(e.target.value)}/></label>
+      <label>Visita opcional<input type="datetime-local" value={fecha} onChange={e=>setFecha(e.target.value)}/></label>
+      <button className="boton boton-verde">Enviar consulta →</button>
+      <p role="status">{estado}</p>
+    </form>
+    <Link href="/recorrido">Mis consultas y visitas →</Link>
+  </aside>;
+
   async function enviarConsulta(evento: FormEvent) {
     evento.preventDefault();
+    if(!process.env.NEXT_PUBLIC_SUPABASE_URL){
+      try{
+        if(fecha&&Date.parse(fecha)<=Date.now()){setEstado("Elige una fecha futura.");return}
+        const d=leer();
+        consultar(d,propiedadId,mensaje,fecha);
+        guardar(d);
+        window.location.assign("/recorrido?perfil=Comprador");
+      }catch{setEstado("No se pudo guardar en este navegador.")}
+      return;
+    }
     setEnviando(true);
     setRequiereAcceso(false);
     setEstado("Enviando tu consulta…");

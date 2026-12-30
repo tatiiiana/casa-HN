@@ -1,0 +1,17 @@
+.recorrido{max-width:1240px;margin:auto;padding:30px 5vw 90px;overflow-wrap:anywhere}
+.recorrido header,.recorrido nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-bottom:42px}
+.recorrido nav{justify-content:start;margin:24px 0}
+.recorrido h1,.recorrido h3{font:500 clamp(36px,6vw,66px)/1.16 var(--serif);margin:8px 0}
+.recorrido h2{font-size:36px;margin:36px 0 18px}
+.recorrido h3{font-size:25px}
+.recorrido p{line-height:1.55;color:#50645b;max-width:660px}
+.recorrido article,.recorrido details{border:1px solid var(--linea);border-radius:20px;padding:21px;background:var(--blanco);min-width:0}
+.recorrido summary{cursor:pointer;font-weight:600}
+.lista-hn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:16px;margin-bottom:36px;align-items:start}
+.recorrido button,.recorrido article a{display:inline-block;border:0;background:var(--verde);color:white;padding:13px 18px;border-radius:30px;cursor:pointer;margin:4px 3px 4px 0;font-size:14px}
+.recorrido button[aria-pressed=false]{background:transparent;border:1px solid var(--linea);color:var(--tinta)}
+.recorrido form{display:grid;gap:10px;margin-top:16px;grid-template-columns:minmax(0,1fr)}
+.recorrido input,.recorrido select{width:100%;min-width:0;border:1px solid var(--linea);padding:12px;border-radius:10px;font-size:16px;background:white}
+.foto-hn{height:165px;border-radius:12px;background:center/cover;margin-bottom:20px}
+.recorrido small{color:var(--verde);font-weight:bold}
+.recorrido [role=status]:not(:empty){position:sticky;top:8px;background:#deebe3;padding:12px;border-radius:12px;z-index:4}
